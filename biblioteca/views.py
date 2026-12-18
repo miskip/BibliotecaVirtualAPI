@@ -1,7 +1,9 @@
+
 from rest_framework import generics
 from .models import Libro
 from .serializers import LibroSerializer
 from django.db.models import Q
+
 
 class ListaLibrosView(generics.ListAPIView):
     queryset = Libro.objects.filter(activo=True).order_by('titulo')
@@ -23,6 +25,7 @@ class ListaLibrosView(generics.ListAPIView):
 
         return queryset.order_by('titulo')
 
+
 class LibroRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Libro.objects.all()
+    queryset = Libro.objects.filter(activo=True)
     serializer_class = LibroSerializer
